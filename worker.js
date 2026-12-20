@@ -1,7 +1,7 @@
 
 const allowedOrigin = "https://byr340096-bit.github.io";
 
-export default {
+export default { 
   async fetch(request, env) {
     const origin = request.headers.get("Origin");
 
