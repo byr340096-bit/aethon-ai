@@ -1,143 +1,308 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090B10">
-  <title>AETHON AI - إيثون</title>
+  <title>AETHON AI | إيثون</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: #090B10;
       color: white;
       min-height: 100vh;
-      padding: 22px;
     }
-    header {
+
+    .app {
+      max-width: 850px;
+      margin: auto;
+      min-height: 100vh;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 0;
-    }
-    h1 { margin: 0; font-size: 30px; }
-    .logo { color: #65B8E8; font-weight: bold; }
-    .hero {
-      text-align: center;
-      margin: 75px 0 45px;
-    }
-    .symbol {
-      margin: auto auto 22px;
-      width: 75px;
-      height: 75px;
-      border-radius: 25px;
-      background: #131D30;
-      color: #65B8E8;
-      display: grid;
-      place-items: center;
-      font-size: 38px;
-    }
-    .hero h2 { font-size: 29px; }
-    .hero p { color: #9BA8BA; line-height: 2; }
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 13px;
-    }
-    .card {
-      background: #131D30;
+      flex-direction: column;
       padding: 20px;
-      border-radius: 18px;
-      min-height: 125px;
     }
-    .card span { font-size: 27px; }
-    .card p { color: #9BA8BA; font-size: 13px; }
+
+    header {
+      text-align: center;
+      padding: 24px 10px;
+    }
+
+    .logo {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #65B8E8;
+    }
+
+    .subtitle {
+      color: #9AA8BA;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 15px;
+      color: #9AA8BA;
+      font-size: 12px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #65B8E8;
+      border-radius: 50%;
+    }
+
     .chat {
-      margin-top: 35px;
+      flex: 1;
+      background: #090B10;
+      border: 1px solid #202938;
+      border-radius: 20px;
+      padding: 18px;
+      min-height: 350px;
+      max-height: 60vh;
+      overflow-y: auto;
       display: flex;
-      gap: 8px;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      line-height: 1.8;
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .user {
+      align-self: flex-start;
       background: #131D30;
-      padding: 9px;
-      border: 1px solid #263650;
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .aethon {
+      align-self: flex-end;
+      background: #858D99;
+      color: #090B10;
+      border-bottom-left-radius: 4px;
+    }
+
+    .sender {
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      opacity: 0.8;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 10px;
+      background: #131D30;
+      border: 1px solid #25354B;
       border-radius: 16px;
     }
+
     input {
       flex: 1;
       min-width: 0;
       background: transparent;
-      border: 0;
+      border: none;
       outline: none;
       color: white;
       font-size: 15px;
+      padding: 10px;
+      font-family: inherit;
     }
+
+    input::placeholder {
+      color: #8795A9;
+    }
+
     button {
-      background: #29466E;
-      color: white;
-      border: 0;
+      border: none;
       border-radius: 12px;
-      padding: 12px 17px;
+      background: #65B8E8;
+      color: #090B10;
+      font-weight: bold;
+      padding: 0 20px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
     }
+
+    button:active {
+      opacity: 0.7;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .feature {
+      background: #131D30;
+      border: 1px solid #25354B;
+      border-radius: 13px;
+      padding: 14px;
+      color: #AAB8CA;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .feature span {
+      display: block;
+      color: #65B8E8;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
     footer {
       text-align: center;
-      color: #667085;
-      margin-top: 35px;
-      font-size: 12px;
+      color: #657286;
+      font-size: 11px;
+      padding: 20px 0 5px;
+    }
+
+    @media (max-width: 500px) {
+      .app {
+        padding: 12px;
+      }
+
+      .chat {
+        min-height: 320px;
+      }
+
+      .message {
+        max-width: 92%;
+      }
     }
   </style>
 </head>
+
 <body>
-  <header>
-    <div>
-      <h1>إيثون</h1>
-      <p style="color:#9BA8BA">مساعدك الشخصي الذكي</p>
-    </div>
-    <div class="logo">AETHON AI</div>
-  </header>
+  <main class="app">
 
-  <section class="hero">
-    <div class="symbol">✦</div>
-    <h2>مرحباً بك في إيثون</h2>
-    <p>أنا مساعدك الشخصي الذكي، جاهز لمساعدتك في إنجاز مهامك.</p>
-  </section>
+    <header>
+      <div class="logo">AETHON</div>
+      <div class="subtitle">إيثون — مساعدك الذكي الشخصي</div>
+      <div class="status">
+        <span class="status-dot"></span>
+        النسخة التجريبية
+      </div>
+    </header>
 
-  <section class="cards">
-    <div class="card">
-      <span>💬</span>
-      <h3>المحادثة</h3>
-      <p>تحدث مع إيثون</p>
-    </div>
-    <div class="card">
-      <span>🎙️</span>
-      <h3>المساعد الصوتي</h3>
-      <p>تواصل بصوتك</p>
-    </div>
-    <div class="card">
-      <span>🔎</span>
-      <h3>البحث الذكي</h3>
-      <p>ابحث عن المعلومات</p>
-    </div>
-    <div class="card">
-      <span>⚙️</span>
-      <h3>الإعدادات</h3>
-      <p>خصص تجربتك</p>
-    </div>
-  </section>
+    <section class="chat" id="chat">
+      <div class="message aethon">
+        <div class="sender">إيثون</div>
+        أهلًا بك! أنا إيثون 🩶
+        <br>
+        كيف أقدر أساعدك اليوم؟
+      </div>
+    </section>
 
-  <section class="chat">
-    <input id="message" placeholder="اكتب رسالتك إلى إيثون...">
-    <button onclick="sendMessage()">إرسال</button>
-  </section>
+    <form class="input-area" id="chatForm">
+      <input
+        id="userInput"
+        type="text"
+        placeholder="اكتب رسالتك لإيثون..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit">إرسال</button>
+    </form>
 
-  <footer>AETHON AI · مساعدك الشخصي</footer>
+    <section class="features">
+      <div class="feature">
+        <span>🎙️</span>
+        المحادثة الصوتية
+        <br>قريبًا
+      </div>
+
+      <div class="feature">
+        <span>🔎</span>
+        البحث الذكي
+        <br>قريبًا
+      </div>
+
+      <div class="feature">
+        <span>🧠</span>
+        الذاكرة الذكية
+        <br>قريبًا
+      </div>
+
+      <div class="feature">
+        <span>⚙️</span>
+        الإعدادات
+        <br>قريبًا
+      </div>
+    </section>
+
+    <footer>
+      AETHON AI © 2026
+    </footer>
+
+  </main>
 
   <script>
-    function sendMessage() {
-      const input = document.getElementById("message");
-      if (!input.value.trim()) return;
-      alert("واجهة إيثون جاهزة! سنضيف الذكاء الاصطناعي في المرحلة القادمة.");
+    const chat = document.getElementById("chat");
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("userInput");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const message = input.value.trim();
+
+      if (!message) return;
+
+      addMessage("أنت", message, "user");
+
       input.value = "";
+
+      setTimeout(function() {
+        addMessage(
+          "إيثون",
+          "وصلتني رسالتك 🩶 أنا حاليًا في النسخة التجريبية، وسنربطني بالذكاء الاصطناعي الحقيقي قريبًا.",
+          "aethon"
+        );
+      }, 500);
+    });
+
+    function addMessage(sender, text, type) {
+      const message = document.createElement("div");
+      message.className = "message " + type;
+
+      const senderElement = document.createElement("div");
+      senderElement.className = "sender";
+      senderElement.textContent = sender;
+
+      const textElement = document.createElement("div");
+      textElement.textContent = text;
+
+      message.appendChild(senderElement);
+      message.appendChild(textElement);
+
+      chat.appendChild(message);
+      chat.scrollTop = chat.scrollHeight;
     }
   </script>
+
 </body>
 </html>
